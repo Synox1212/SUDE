@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sude'ye Özel ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: #ffeef2;
+            font-family: 'Segoe UI', sans-serif; overflow: hidden; text-align: center;
+        }
+
+        /* --- 1. GİRİŞ EKRANI --- */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #fff0f3; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10000;
+        }
+        .login-box {
+            background: white; padding: 40px 30px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15); width: 85%; max-width: 320px;
+        }
+        .checkbox-wrapper { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 30px; }
+        .checkbox-wrapper input { width: 22px; height: 22px; accent-color: #ff4d6d; }
+        .checkbox-wrapper label { font-size: 1.3rem; color: #555; font-weight: 600; }
+        #loginBtn {
+            background-color: #adb5bd; color: white; padding: 15px 30px; border: none;
+            border-radius: 50px; cursor: not-allowed; width: 100%; font-weight: bold; transition: 0.3s;
+        }
+        #loginBtn.active { background-color: #d63384; cursor: pointer; box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3); }
+
+        /* --- 2. ANA MENÜ --- */
+        #main-menu { display: none; flex-direction: column; gap: 15px; z-index: 100; width: 90%; max-width: 400px; }
+        .menu-card {
+            background: white; padding: 20px; border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s;
+        }
+        .menu-card.highlight { border: 2px solid #ff4d6d; background: #fff5f7; }
+        .menu-card h3 { margin: 0; color: #d63384; }
+        .menu-card p { margin: 5px 0 0; color: #777; font-size: 0.9rem; }
+
+        /* --- TÜM İÇERİK EKRANLARI --- */
+        .content-screen { 
+            display: none; z-index: 100; width: 90%; max-width: 500px; 
+            max-height: 85vh; overflow-y: auto; padding: 20px; border-radius: 20px;
+        }
+        .content-screen h2 { color: #d63384; margin-bottom: 15px; }
+
+        /* Fotoğraf Galerisi */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .photo-gallery img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Butonlar */
+        .btn-wrapper { display: flex; justify-content: center; align-items: center; gap: 20px; min-height: 150px; }
+        .action-btn { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; }
+        #evetBtn { background-color: #ff4d6d; color: white; position: relative; z-index: 2000; }
+        #hayirBtn { background-color: #adb5bd; color: white; position: relative; }
+        
+        .back-btn {
+            margin: 20px 0; background: white; border: 2px solid #d63384;
+            color: #d63384; padding: 10px 25px; border-radius: 25px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+
+        /* --- FINAL EKRANI --- */
+        #finalContent {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ff4d6d; color: white; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 9999;
+        }
+        #finalContent h1 {
+            font-size: 4.5rem;
+            animation: heartbeat 1.2s infinite; 
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        #finalContent .back-btn { border-color: white; color: white; background: none; }
+
+        /* Kalpler */
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; animation: floatUp linear infinite; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(110vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2 style="color: #d63384;">Naber Tatlim Sadece Opersen Girersin Yanlız❤️</h2>
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="opmekCheck">
+                <label for="opmekCheck">OPMEK? 😘</label>
+            </div>
+            <button id="loginBtn" disabled>İÇERİ GİR</button>
+        </div>
+    </div>
+
+    <div id="main-menu">
+        <h1 style="color: #d63384;">Ne Yapak Tatlı Sey?</h1>
+        <div class="menu-card highlight" onclick="showScreen('question-screen')">
+            <h3>❤️ Barışma Teklifi</h3>
+            <p>HER KÜSTÜGÜMÜZDE BURAYA GELİYOSUN TAMAMMI...</p>
+        </div>
+        <div class="menu-card" onclick="showScreen('about-screen')">
+            <h3>📝 SUDEME NOT</h3>
+            <p>GÜZEL KEDİ BURAYA BAK!</p>
+        </div>
+        <div class="menu-card" onclick="showScreen('memories-screen')">
+            <h3>📸 Anılarımız</h3>
+            <p>BEN SEN BİZ</p>
+        </div>
+    </div>
+
+    <div id="question-screen" class="content-screen">
+        <h1 id="title" style="color: #d63384;">Beni Affeder misin Sude?<br>Seni Çok Seviyorum... ❤️</h1>
+        <div class="btn-wrapper">
+            <button id="evetBtn" class="action-btn">Evet</button>
+            <button id="hayirBtn" class="action-btn">Hayır</button>
+        </div>
+        <button class="back-btn q-back" onclick="backToMenu()">⬅ Ana Menüye Dön</button>
+    </div>
+
+    <div id="about-screen" class="content-screen">
+        <h2>Sude Hakkında ❤️</h2>
+        <p>Seni Cok Seviyorum Biliyomusun ÖPİM...</p>
+        <button class="back-btn" onclick="backToMenu()">⬅ Ana Menüye Dön</button>
+    </div>
+
+    <div id="memories-screen" class="content-screen">
+        <h2>Anılarımız ❤️</h2>
+        <div class="photo-gallery">
+            <img src="foto1.jpg" alt="Anı 1">
+            <img src="foto2.jpg" alt="Anı 2">
+            <img src="foto3.jpg" alt="Anı 3">
+            <img src="foto4.jpg" alt="Anı 4">
+            <img src="foto5.jpg" alt="Anı 5">
+            <img src="foto6.jpg" alt="Anı 6">
+            <img src="foto7.jpg" alt="Anı 7">
+        </div>
+        <button class="back-btn" onclick="backToMenu()">⬅ Ana Menüye Dön</button>
+    </div>
+
+    <div id="finalContent">
+        <h2 style="font-size: 2.5rem;">Seni Çoook Seviyorum! ❤️</h2>
+        <p>Dünyanın en mutlu insanı yaptın beni...</p>
+        <h1>ÖPİM? 😘</h1>
+        <button class="back-btn" onclick="backToMenu()">⬅ Menüye Dön</button>
+    </div>
+
+    <div id="hearts-container"></div>
+
+    <script>
+        const opmekCheck = document.getElementById('opmekCheck');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginScreen = document.getElementById('login-screen');
+        const mainMenu = document.getElementById('main-menu');
+        const finalContent = document.getElementById('finalContent');
+        const evetBtn = document.getElementById('evetBtn');
+        const hayirBtn = document.getElementById('hayirBtn');
+        const title = document.getElementById('title');
+
+        opmekCheck.addEventListener('change', () => {
+            loginBtn.disabled = !opmekCheck.checked;
+            loginBtn.classList.toggle('active', opmekCheck.checked);
+        });
+
+        loginBtn.addEventListener('click', () => {
+            loginScreen.style.display = 'none';
+            mainMenu.style.display = 'flex';
+        });
+
+        function showScreen(screenId) {
+            mainMenu.style.display = 'none';
+            document.querySelectorAll('.content-screen').forEach(s => s.style.display = 'none');
+            document.getElementById(screenId).style.display = 'block';
+            if(screenId === 'question-screen') resetQuestonUI();
+        }
+
+        function backToMenu() {
+            document.querySelectorAll('.content-screen').forEach(s => s.style.display = 'none');
+            finalContent.style.display = 'none';
+            mainMenu.style.display = 'flex';
+        }
+
+        function resetQuestonUI() {
+            count = 0;
+            hayirBtn.style.position = 'relative';
+            hayirBtn.style.left = 'auto'; hayirBtn.style.top = 'auto';
+            hayirBtn.innerText = "Hayır"; hayirBtn.style.display = 'inline-block';
+            evetBtn.style.position = 'relative'; evetBtn.style.transform = 'scale(1)';
+            title.style.opacity = '1';
+            document.querySelector('.q-back').style.display = 'inline-block';
+        }
+
+        let count = 0;
+        const msgs = ["Emin misin?", "Yakalayamazsın!", "Bi daha düşün?", "Lütfen!", "Tıkla şuna!"];
+
+        function kac(e) {
+            if (e) e.preventDefault();
+            count++;
+            document.querySelector('.q-back').style.display = 'none';
+            hayirBtn.style.position = 'fixed';
+            const x = Math.random() * (window.innerWidth - hayirBtn.clientWidth - 20);
+            const y = Math.random() * (window.innerHeight - hayirBtn.clientHeight - 20);
+            hayirBtn.style.left = x + 'px'; hayirBtn.style.top = y + 'px';
+            hayirBtn.innerText = msgs[count % msgs.length];
+
+            if (count >= 5) {
+                evetBtn.style.position = 'fixed';
+                evetBtn.style.top = '50%'; evetBtn.style.left = '50%';
+                evetBtn.style.transform = 'translate(-50%, -50%) scale(45)';
+                hayirBtn.style.display = 'none';
+                title.style.opacity = '0';
+            }
+        }
+
+        hayirBtn.addEventListener('mouseover', kac);
+        hayirBtn.addEventListener('touchstart', kac);
+        evetBtn.addEventListener('click', () => finalContent.style.display = 'flex');
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.classList.add('heart'); h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.getElementById('hearts-container').appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
